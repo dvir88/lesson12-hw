@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Update - Department</h1>
+    <input type="text" placeholder="name" id="name"><br>
+    <input type="text" placeholder="oldDepartment" id="oldDepartment"><br>
+    <input type="text" placeholder="newDepartment" id="newDepartment"><br>
+    <button onclick="editDepartment()">Edit Department!</button>
+
+    <h2 id="serverResult"></h2>
+
+    <script>
+
+        async function editDepartment(){
+            const name = document.querySelector("#name").value
+            const oldDepartment = document.querySelector("#oldDepartment").value
+            const newDepartment = document.querySelector("#newDepartment").value
+            const serverResult = document.querySelector("#serverResult")
+
+            const response = await fetch("api/update-department",{
+                headers:{"Content-Type":"application/json"},//allways in header
+                method:"POST",  //what i want to do: post? get?
+                body: JSON.stringify({name,oldDepartment,newDepartment})      //what do i want to send in the requist body
+            })
+            const data = await response.text()
+            serverResult.textContent = data
+        }
+    </script>
+
+</body>
+</html>

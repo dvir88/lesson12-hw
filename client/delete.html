@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Delete</h1>
+
+    <input type="text" placeholder="Age" id="Age"><br>
+    <button onclick="deleteEmployees()">Delete Employee!</button>
+
+    <h2 id="serverResult"></h2>
+
+    <script>
+
+        async function deleteEmployees() {
+            const age = document.querySelector("#Age").value
+            const serverResult = document.querySelector("#serverResult")
+
+            const response = await fetch("/api/delete", {
+                headers: { "Content-Type": "application/json" },//allways in header
+                method: "DELETE",  //what i want to do: post? get?
+                body: JSON.stringify({ age })      //what do i want to send in the requist body
+            })
+            const data = await response.text()
+            serverResult.textContent = data
+        }
+    </script>
+
+
+
+</body>
+
+</html>
